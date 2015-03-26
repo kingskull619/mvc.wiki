@@ -16,7 +16,7 @@ Por lo que cada controlador que se implemente **debera definir el metodo** `acti
 
 
 #MÉTODOS DE LAS CLASES CONTROLADORES:
-
+<br><br>
 ##redirect
 Redirecciona hacia una url especifica.
 
@@ -47,7 +47,7 @@ class controller extends core_controller {
 
 Se redireccionara hacia el controlador: `anotherController` (Tomando en cuenta que se ha configurado el `.htaccess`)
 
-
+<br><br><br>
 ##load_model
 Carga un modelo en el controlador.
 
@@ -80,4 +80,99 @@ class controller extends core_controller{
     $this->model->get();              //invocando el metodo get() de la clase model
   }
 }
+```
+<br><br><br>
+##load_view
+Carga una vista en el controlador.
+
+####Descripción 
+```
+Mixed load_view(String $viewName [, array() $data, bool $async]);
+```
+Carga una vista en el controlador para ser mostrada en pantalla o cargada como variable.
+Tiene dos formas de cargar la vista dependiendo si es especificada la variable opcional `$async`.
+Si la variable no se especifica, cargara la vista en pantalla, si es especificada, regresara la vista en forma de variable.
+
+####Parámetros
+> **viewName** : El nombre de la clase modelo que se quiere llamar.
+
+> **data** : Un arreglo asociativo de la forma: `array('key' => $value)`; en el cual se declaran los datos que pueden ser pasados a la vista.
+Y luego ser solicitados en la vista llamando a la variable por el nombre de su llave (key): `$key`.
+
+> **async** : un booleano que especifica la forma en la que la vista sera cargada.
+> * *async = false o variable no especificada* : Se cargara la vista en pantalla, mostrandose en el navegador.
+> * *async = true* : Se devolvera la vista como variable.
+
+####Retorno
+- Si `$async = true` Devolverá el contenido del búfer de salida, en otras palabras devolvera la vista del navegador.
+
+- Si `$async = false` o `$async` no especificada, no devolverda nada.
+
+####Ejemplo:
+```
+ //vista.php
+<php?
+ echo "Hello world";
+?>
+//======================
+
+class controller extends core_controller{
+  function __construct(){}
+
+  function action(){
+    $this->load_view('vista');          //esto seria equivalente a: $this->load_view('vista', array(), false);
+                                        //Tambien: $this->load_view('vista', array());
+  }
+}
+```
+
+Resultado del buffer de salida:
+
+```
+hello world;
+```
+
+**Pasando variables por el parametro** `data`:
+
+```
+ //vista.php
+<php?
+ echo $var;
+?>
+//======================
+
+class controller extends core_controller{
+  function __construct(){}
+
+  function action(){
+    $msg = 'Hello world';
+    $this->load_view('vista', array('var' => $msg));     //esto seria equivalente a: $this->load_view('vista', array('var' => $msg), false);
+  }
+}
+```
+
+Resultado del buffer de salida:
+```
+hello world
+```
+
+**Pasando vista a una variable:**
+```
+//vista.php
+<php?
+ echo "Hello world"
+?>
+//======================
+
+class controller extends core_controller{
+  function __construct(){}
+
+  function action(){
+    $view = $this->load_view('vista', array(), true);     
+  }
+}
+```
+
+Resultado del buffer de salida:
+```
 ```
