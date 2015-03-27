@@ -14,6 +14,21 @@ Cuando la URL llama a un controlador sin especificar un método especifico, Silv
 
 Por lo que cada controlador que se implemente **debera definir el metodo** `action()`.
 
+#Ejemplo de un controlador:
+
+```
+class controller extends core_controller{
+    function __construct(){}
+
+    function action(){
+         echo "Hello world";
+    }
+
+    function hello($name){
+        echo "Hello ".$name;
+    }
+}
+```
 
 #MÉTODOS DE LAS CLASES CONTROLADORES:
 <br><br>
