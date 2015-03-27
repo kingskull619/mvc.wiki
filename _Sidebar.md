@@ -15,4 +15,5 @@
     - [Metodos](https://github.com/kingskull619/mvc/wiki/Controladores#m%C3%89todos-de-las-clases-controladores)
         - [redirect](https://github.com/kingskull619/mvc/wiki/Controladores#redirect)
         - [load_model](https://github.com/kingskull619/mvc/wiki/Controladores#load_model)
+- [Vista](https://github.com/kingskull619/mvc/wiki/Vista)
         - [load_view](https://github.com/kingskull619/mvc/wiki/Controladores#load_view)
