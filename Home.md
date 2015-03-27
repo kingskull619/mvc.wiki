@@ -1,4 +1,4 @@
-# mvc framework (silvercoding)
+#SILVERCODIGN (an MVC framework in php)
 >desarrollado por: Carlos Herrera Plata
 
 ##Primer uso
